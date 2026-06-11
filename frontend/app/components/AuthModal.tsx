@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from "react";
 
-import { login, register } from "../api/auth/auth.api";
+import { login, register, type AuthSuccessPayload } from "../api/auth/auth.api";
 
 type AuthModalProps = {
   mode: "login" | "signup";
   onClose: () => void;
-  onAuthSuccess: (username: string) => void;
+  onAuthSuccess: (payload: AuthSuccessPayload) => void;
 };
 
 export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
@@ -22,11 +22,18 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
     setErrorMessage("");
 
     try {
-      const result = isLogin
-        ? await login({ email, password })
-        : await register({ username, email, password });
-
-      onAuthSuccess(result.username);
+      if (isLogin) {
+        const result = await login({ email, password });
+        onAuthSuccess({
+          username: result.username,
+          accessToken: result.access_token,
+          expiresInSeconds: result.expires_in,
+        });
+      } else {
+        const result = await register({ username, email, password });
+        onAuthSuccess({ username: result.username });
+      }
+      onClose();
       onClose();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");

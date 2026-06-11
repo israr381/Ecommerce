@@ -6,12 +6,17 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import type { AuthSuccessPayload } from "./api/auth/auth.api";
 import { AuthModal } from "./components/AuthModal";
 import { Header } from "./components/Header";
+
+const AUTH_USERNAME_KEY = "auth_username";
+const AUTH_TOKEN_KEY = "auth_token";
+const AUTH_EXPIRES_AT_KEY = "auth_expires_at";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -55,21 +60,70 @@ export default function App() {
 
   const isLoggedIn = username.length > 0;
 
+  const logout = useCallback(() => {
+    localStorage.removeItem(AUTH_USERNAME_KEY);
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
+    setUsername("");
+  }, []);
+
   useEffect(() => {
-    const storedUser = localStorage.getItem("auth_username");
+    const rawExpiry = localStorage.getItem(AUTH_EXPIRES_AT_KEY);
+    if (rawExpiry) {
+      const expiresAt = parseInt(rawExpiry, 10);
+      if (Number.isFinite(expiresAt) && Date.now() >= expiresAt) {
+        localStorage.removeItem(AUTH_USERNAME_KEY);
+        localStorage.removeItem(AUTH_TOKEN_KEY);
+        localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
+        return;
+      }
+    }
+    const storedUser = localStorage.getItem(AUTH_USERNAME_KEY);
     if (storedUser) {
       setUsername(storedUser);
     }
   }, []);
 
-  function handleAuthSuccess(newUsername: string) {
-    localStorage.setItem("auth_username", newUsername);
-    setUsername(newUsername);
-  }
+  useEffect(() => {
+    function onVisible() {
+      if (document.visibilityState !== "visible") return;
+      const raw = localStorage.getItem(AUTH_EXPIRES_AT_KEY);
+      if (raw && Date.now() >= parseInt(raw, 10)) {
+        logout();
+      }
+    }
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [logout]);
 
-  function handleLogout() {
-    localStorage.removeItem("auth_username");
-    setUsername("");
+  useEffect(() => {
+    if (!username) return;
+    const raw = localStorage.getItem(AUTH_EXPIRES_AT_KEY);
+    if (!raw) return;
+    const expiresAt = parseInt(raw, 10);
+    if (!Number.isFinite(expiresAt)) return;
+    const delay = expiresAt - Date.now();
+    if (delay <= 0) {
+      logout();
+      return;
+    }
+    const id = window.setTimeout(logout, delay);
+    return () => window.clearTimeout(id);
+  }, [username, logout]);
+
+  function handleAuthSuccess(payload: AuthSuccessPayload) {
+    if (payload.accessToken != null && payload.expiresInSeconds != null) {
+      localStorage.setItem(AUTH_TOKEN_KEY, payload.accessToken);
+      localStorage.setItem(
+        AUTH_EXPIRES_AT_KEY,
+        String(Date.now() + payload.expiresInSeconds * 1000),
+      );
+    } else {
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+      localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
+    }
+    localStorage.setItem(AUTH_USERNAME_KEY, payload.username);
+    setUsername(payload.username);
   }
 
   return (
@@ -79,7 +133,7 @@ export default function App() {
         username={username}
         onOpenLogin={() => setActiveModal("login")}
         onOpenSignup={() => setActiveModal("signup")}
-        onLogout={handleLogout}
+        onLogout={logout}
       />
 
       <Outlet context={{ isLoggedIn, username } satisfies AuthContext} />
