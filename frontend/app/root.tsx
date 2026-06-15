@@ -52,6 +52,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 type AuthContext = {
   isLoggedIn: boolean;
   username: string;
+  onOpenLogin: () => void;
+  onOpenSignup: () => void;
 };
 
 export default function App() {
@@ -136,7 +138,14 @@ export default function App() {
         onLogout={logout}
       />
 
-      <Outlet context={{ isLoggedIn, username } satisfies AuthContext} />
+      <Outlet
+        context={{
+          isLoggedIn,
+          username,
+          onOpenLogin: () => setActiveModal("login"),
+          onOpenSignup: () => setActiveModal("signup"),
+        } satisfies AuthContext}
+      />
 
       {activeModal && (
         <AuthModal
