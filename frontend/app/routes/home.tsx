@@ -1,6 +1,7 @@
 import type { Route } from "./+types/home";
 import { useOutletContext } from "react-router";
 
+import { StoreHome } from "../components/StoreHome";
 import { StoreLanding } from "../components/StoreLanding";
 
 type AuthContext = {
@@ -30,12 +31,7 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
-      <section className="rounded-xl border border-green-200 bg-green-50 p-6">
-        <h2 className="text-2xl font-bold text-green-800">Welcome back, {username}!</h2>
-        <p className="mt-2 text-green-700">
-          You are logged in successfully. Start exploring products.
-        </p>
-      </section>
+      <StoreHome username={username} />
     </main>
   );
 }
