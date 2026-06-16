@@ -13,6 +13,7 @@ import "./app.css";
 import type { AuthSuccessPayload } from "./api/auth/auth.api";
 import { AuthModal } from "./components/AuthModal";
 import { Header } from "./components/Header";
+import { Sidebar } from "./components/Sidebar";
 
 const AUTH_USERNAME_KEY = "auth_username";
 const AUTH_TOKEN_KEY = "auth_token";
@@ -128,6 +129,13 @@ export default function App() {
     setUsername(payload.username);
   }
 
+  const outletContext = {
+    isLoggedIn,
+    username,
+    onOpenLogin: () => setActiveModal("login"),
+    onOpenSignup: () => setActiveModal("signup"),
+  } satisfies AuthContext;
+
   return (
     <>
       <Header
@@ -138,14 +146,16 @@ export default function App() {
         onLogout={logout}
       />
 
-      <Outlet
-        context={{
-          isLoggedIn,
-          username,
-          onOpenLogin: () => setActiveModal("login"),
-          onOpenSignup: () => setActiveModal("signup"),
-        } satisfies AuthContext}
-      />
+      {isLoggedIn ? (
+        <div className="flex">
+          <Sidebar />
+          <div className="min-w-0 flex-1">
+            <Outlet context={outletContext} />
+          </div>
+        </div>
+      ) : (
+        <Outlet context={outletContext} />
+      )}
 
       {activeModal && (
         <AuthModal
