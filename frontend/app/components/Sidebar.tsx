@@ -1,5 +1,12 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
+
+type NavItem = {
+  to: string;
+  label: string;
+  end?: boolean;
+  icon: ReactNode;
+};
 
 function DashboardIcon() {
   return (
@@ -23,6 +30,27 @@ function DashboardIcon() {
   );
 }
 
+function ProductsIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0"
+    >
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+  );
+}
+
 function CollapseIcon({ collapsed }: { collapsed: boolean }) {
   return (
     <svg
@@ -42,6 +70,11 @@ function CollapseIcon({ collapsed }: { collapsed: boolean }) {
   );
 }
 
+const navItems: NavItem[] = [
+  { to: "/", label: "Dashboard", end: true, icon: <DashboardIcon /> },
+  { to: "/products", label: "Products", icon: <ProductsIcon /> },
+];
+
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
 
@@ -53,23 +86,26 @@ export function Sidebar() {
     >
       <div className="flex h-[calc(100vh-53px)] flex-col p-3">
         <nav className="flex-1 space-y-1">
-          <NavLink
-            to="/"
-            end
-            title="Dashboard"
-            className={({ isActive }) =>
-              `flex items-center rounded-lg py-2.5 text-sm font-medium transition ${
-                collapsed ? "justify-center px-2" : "gap-3 px-3"
-              } ${
-                isActive
-                  ? "bg-green-50 text-green-700"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`
-            }
-          >
-            <DashboardIcon />
-            {!collapsed && <span>Dashboard</span>}
-          </NavLink>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              title={item.label}
+              className={({ isActive }) =>
+                `flex items-center rounded-lg py-2.5 text-sm font-medium transition ${
+                  collapsed ? "justify-center px-2" : "gap-3 px-3"
+                } ${
+                  isActive
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`
+              }
+            >
+              {item.icon}
+              {!collapsed && <span>{item.label}</span>}
+            </NavLink>
+          ))}
         </nav>
 
         <button
