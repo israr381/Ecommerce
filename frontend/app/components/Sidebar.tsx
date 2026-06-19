@@ -75,6 +75,8 @@ const navItems: NavItem[] = [
   { to: "/products", label: "Products", icon: <ProductsIcon /> },
 ];
 
+
+
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
 
