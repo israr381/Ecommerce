@@ -23,7 +23,7 @@ export default function Home() {
 
   if (!isLoggedIn) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-10">
+      <main className=" px-4 py-10">
         <StoreLanding onLogin={onOpenLogin} onSignUp={onOpenSignup} />
       </main>
     );
