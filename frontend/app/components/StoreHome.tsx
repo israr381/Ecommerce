@@ -1,3 +1,5 @@
+import { Button } from "./Button";
+
 type StoreHomeProps = {
   username: string;
 };
@@ -27,14 +29,14 @@ export function StoreHome({ username }: StoreHomeProps) {
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {quickLinks.map((link) => (
-            <button
+            <Button
               key={link.label}
-              type="button"
-              className="rounded-xl bg-white/15 px-4 py-3 text-left text-sm font-medium backdrop-blur-sm transition hover:bg-white/25"
+              variant="ghost"
+              className="text-left"
             >
               <span className="mr-2">{link.emoji}</span>
               {link.label}
-            </button>
+            </Button>
           ))}
         </div>
       </section>
@@ -53,12 +55,9 @@ export function StoreHome({ username }: StoreHomeProps) {
                 <h4 className="font-semibold text-gray-900">{product.name}</h4>
                 <div className="mt-2 flex items-center justify-between">
                   <span className="text-lg font-bold text-green-700">{product.price}</span>
-                  <button
-                    type="button"
-                    className="rounded-md bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700"
-                  >
+                  <Button variant="green">
                     Add to cart
-                  </button>
+                  </Button>
                 </div>
               </div>
             </article>

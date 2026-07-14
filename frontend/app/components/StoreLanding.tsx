@@ -1,3 +1,5 @@
+import { Button } from "./Button";
+
 type StoreLandingProps = {
   onLogin: () => void;
   onSignUp: () => void;
@@ -44,20 +46,12 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
             Create a free account to start shopping today.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={onSignUp}
-              className="w-full rounded-lg bg-white px-6 py-3 text-sm font-semibold text-blue-700 shadow-md transition hover:bg-blue-50 sm:w-auto"
-            >
+            <Button variant="white" onClick={onSignUp} className="w-full sm:w-auto">
               Get Started — It&apos;s Free
-            </button>
-            <button
-              type="button"
-              onClick={onLogin}
-              className="w-full rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
-            >
+            </Button>
+            <Button variant="secondary" onClick={onLogin} className="w-full border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 sm:w-auto">
               Sign In
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -148,20 +142,12 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
           Join thousands of customers who trust us for quality products and fast delivery.
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={onSignUp}
-            className="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold transition hover:bg-blue-500 sm:w-auto"
-          >
+          <Button variant="dark" onClick={onSignUp} className="w-full sm:w-auto">
             Create Free Account
-          </button>
-          <button
-            type="button"
-            onClick={onLogin}
-            className="w-full rounded-lg border border-gray-600 px-6 py-3 text-sm font-semibold text-gray-300 transition hover:border-gray-500 hover:text-white sm:w-auto"
-          >
+          </Button>
+          <Button variant="secondary" onClick={onLogin} className="w-full border border-gray-600 px-6 py-3 text-sm font-semibold text-gray-300 hover:border-gray-500 hover:text-white sm:w-auto">
             Already have an account? Sign in
-          </button>
+          </Button>
         </div>
       </section>
     </div>

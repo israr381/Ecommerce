@@ -1,3 +1,5 @@
+import { Button } from "./Button";
+
 type HeaderProps = {
   isLoggedIn: boolean;
   username: string;
@@ -21,30 +23,18 @@ export function Header({
         {isLoggedIn ? (
           <div className="flex items-center gap-3">
             <p className="text-sm text-gray-700">Hi, {username}</p>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100"
-            >
+            <Button variant="secondary" onClick={onLogout}>
               Logout
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenLogin}
-              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100"
-            >
+            <Button variant="secondary" onClick={onOpenLogin}>
               Login
-            </button>
-            <button
-              type="button"
-              onClick={onOpenSignup}
-              className="rounded-md bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
-            >
+            </Button>
+            <Button variant="primary" onClick={onOpenSignup}>
               Sign Up
-            </button>
+            </Button>
           </div>
         )}
       </div>

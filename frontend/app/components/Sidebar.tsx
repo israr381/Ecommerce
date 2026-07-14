@@ -1,3 +1,4 @@
+import { Button } from "./Button";
 import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
 
@@ -108,17 +109,15 @@ export function Sidebar() {
           ))}
         </nav>
 
-        <button
-          type="button"
+        <Button
+          variant="collapse"
           onClick={() => setCollapsed((prev) => !prev)}
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className={`flex items-center rounded-lg border border-gray-200 py-2 text-sm text-gray-600 transition hover:bg-gray-50 ${
-            collapsed ? "justify-center px-2" : "gap-2 px-3"
-          }`}
+          className={collapsed ? "justify-center px-2" : "gap-2 px-3"}
         >
           <CollapseIcon collapsed={collapsed} />
           {!collapsed && <span>Collapse</span>}
-        </button>
+        </Button>
       </div>
     </aside>
   );

@@ -1,3 +1,4 @@
+import { Button } from "./Button";
 import { useState, type FormEvent } from "react";
 
 import { login, register, type AuthSuccessPayload } from "../api/auth/auth.api";
@@ -49,13 +50,9 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
           <h2 className="text-xl font-bold text-gray-900">
             {isLogin ? "Login" : "Sign Up"}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md px-2 py-1 text-sm text-gray-600 hover:bg-gray-100"
-          >
+          <Button variant="close" onClick={onClose}>
             Close
-          </button>
+          </Button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -99,13 +96,14 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
 
           {errorMessage && <p className="text-sm text-red-600">{errorMessage}</p>}
 
-          <button
+          <Button
             type="submit"
+            variant="submit"
             disabled={loading}
-            className="w-full rounded-md bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+            className="w-full"
           >
             {loading ? "Please wait..." : isLogin ? "Login" : "Create Account"}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

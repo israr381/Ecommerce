@@ -1,3 +1,4 @@
+import { Button } from "./Button";
 import { useState } from "react";
 
 const categories = ["All", "Electronics", "Fashion", "Home", "Sports"];
@@ -47,18 +48,14 @@ export function ProductsPage() {
 
       <section className="flex flex-wrap gap-2">
         {categories.map((category) => (
-          <button
+          <Button
             key={category}
-            type="button"
+            variant="category"
             onClick={() => setActiveCategory(category)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-              activeCategory === category
-                ? "bg-green-600 text-white"
-                : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
-            }`}
+            isActive={activeCategory === category}
           >
             {category}
-          </button>
+          </Button>
         ))}
       </section>
 
@@ -95,13 +92,12 @@ export function ProductsPage() {
                   <span className="text-lg font-bold text-green-700">
                     ${product.price.toFixed(2)}
                   </span>
-                  <button
-                    type="button"
+                  <Button
+                    variant="green"
                     disabled={product.stock === "Out of stock"}
-                    className="rounded-md bg-green-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-300"
                   >
                     Add to cart
-                  </button>
+                  </Button>
                 </div>
               </div>
             </article>
