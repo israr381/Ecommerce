@@ -15,7 +15,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white shadow-sm">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div className="flex  items-center justify-between px-6 py-3">
         <h1 className="text-lg font-bold text-gray-900">E-commerce</h1>
 
         {isLoggedIn ? (
