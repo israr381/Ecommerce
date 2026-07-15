@@ -19,9 +19,9 @@ export function Button({
   const baseStyles = "rounded-md font-medium transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-60";
   
   const variantStyles: Record<ButtonVariant, string> = {
-    primary: "bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700",
-    secondary: "border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100",
-    green: "bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700 disabled:bg-gray-300",
+    primary: "bg-blue-600 px-4 py-2.5 text-sm text-white hover:bg-blue-700",
+    secondary: "border border-gray-300 px-4 py-2.5     text-sm text-gray-700 hover:bg-gray-100",
+    green: "bg-green-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-green-700 disabled:bg-gray-300",
     white: "bg-white px-6 py-3 text-sm font-semibold text-blue-700 shadow-md hover:bg-blue-50 rounded-lg",
     dark: "bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 rounded-lg",
     category: "rounded-full px-4 py-1.5 text-sm font-medium",
