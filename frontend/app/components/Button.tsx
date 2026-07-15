@@ -20,7 +20,7 @@ export function Button({
   
   const variantStyles: Record<ButtonVariant, string> = {
     primary: "bg-blue-600 px-4 py-2.5 text-sm text-white hover:bg-blue-700",
-    secondary: "border border-gray-300 px-4 py-2.5     text-sm text-gray-700 hover:bg-gray-100",
+    secondary: "border border-gray-300 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100",
     green: "bg-green-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-green-700 disabled:bg-gray-300",
     white: "bg-white px-6 py-3 text-sm font-semibold text-blue-700 shadow-md hover:bg-blue-50 rounded-lg",
     dark: "bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 rounded-lg",
@@ -33,7 +33,7 @@ export function Button({
 
   const activeStyles = isActive ? "bg-green-600 text-white" : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50";
 
-  const combinedClassName = `${baseStyles} ${variant === "category" ? activeStyles : variantStyles[variant]} ${className}`;
+  const combinedClassName = `${baseStyles} ${variant === "category" ? `rounded-full px-4 py-1.5 text-sm font-medium ${activeStyles}` : variantStyles[variant]} ${className}`;
 
   return (
     <button
