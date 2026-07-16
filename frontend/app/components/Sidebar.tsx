@@ -81,12 +81,12 @@ export function Sidebar() {
 
   return (
     <aside
-      className={`sticky top-[53px] shrink-0 border-r border-gray-200 bg-white transition-[width] duration-200 ${
+      className={`h-full shrink-0 border-r border-gray-200 bg-white transition-[width] duration-200 ${
         collapsed ? "w-16" : "w-56"
       }`}
     >
-      <div className="flex h-[calc(100vh-53px)] flex-col p-3">
-        <nav className="flex-1 space-y-1">
+      <div className="flex h-full flex-col p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
