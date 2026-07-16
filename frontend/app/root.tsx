@@ -137,7 +137,7 @@ export default function App() {
   } satisfies AuthContext;
 
   return (
-    <>
+    <div className="flex h-screen flex-col overflow-hidden">
       <Header
         isLoggedIn={isLoggedIn}
         username={username}
@@ -147,14 +147,16 @@ export default function App() {
       />
 
       {isLoggedIn ? (
-        <div className="flex">
+        <div className="flex flex-1 min-h-0 overflow-hidden">
           <Sidebar />
-          <div className="min-w-0 flex-1">
+          <main className="flex-1 min-w-0 overflow-y-auto">
             <Outlet context={outletContext} />
-          </div>
+          </main>
         </div>
       ) : (
-        <Outlet context={outletContext} />
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <Outlet context={outletContext} />
+        </div>
       )}
 
       {activeModal && (
@@ -164,7 +166,7 @@ export default function App() {
           onAuthSuccess={handleAuthSuccess}
         />
       )}
-    </>
+    </div>
   );
 }
 
