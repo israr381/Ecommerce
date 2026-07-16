@@ -1,6 +1,7 @@
 import { Button } from "./Button";
 import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
+import { LayoutDashboard, ShoppingBag, ChevronLeft } from "lucide-react";
 
 type NavItem = {
   to: string;
@@ -9,71 +10,11 @@ type NavItem = {
   icon: ReactNode;
 };
 
-function DashboardIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0"
-    >
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="7" height="7" rx="1" />
-    </svg>
-  );
-}
 
-function ProductsIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0"
-    >
-      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <path d="M16 10a4 4 0 0 1-8 0" />
-    </svg>
-  );
-}
-
-function CollapseIcon({ collapsed }: { collapsed: boolean }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`transition-transform ${collapsed ? "rotate-180" : ""}`}
-    >
-      <path d="M15 18l-6-6 6-6" />
-    </svg>
-  );
-}
 
 const navItems: NavItem[] = [
-  { to: "/", label: "Dashboard", end: true, icon: <DashboardIcon /> },
-  { to: "/products", label: "Products", icon: <ProductsIcon /> },
+  { to: "/", label: "Dashboard", end: true, icon: <LayoutDashboard size={20} className="shrink-0" /> },
+  { to: "/products", label: "Products", icon: <ShoppingBag size={20} className="shrink-0" /> },
 ];
 
 export function Sidebar() {
@@ -81,9 +22,8 @@ export function Sidebar() {
 
   return (
     <aside
-      className={`h-full shrink-0 border-r border-gray-200 bg-white transition-[width] duration-200 ${
-        collapsed ? "w-16" : "w-56"
-      }`}
+      className={`h-full shrink-0 border-r border-gray-200 bg-white transition-[width] duration-200 ${collapsed ? "w-16" : "w-56"
+        }`}
     >
       <div className="flex h-full flex-col p-3">
         <nav className="flex-1 space-y-1 overflow-y-auto">
@@ -94,12 +34,10 @@ export function Sidebar() {
               end={item.end}
               title={item.label}
               className={({ isActive }) =>
-                `flex items-center rounded-lg py-2.5 text-sm font-medium transition ${
-                  collapsed ? "justify-center px-2" : "gap-3 px-3"
-                } ${
-                  isActive
-                    ? "bg-green-50 text-green-700"
-                    : "text-gray-700 hover:bg-gray-100"
+                `flex items-center rounded-lg py-2.5 text-sm font-medium transition ${collapsed ? "justify-center px-2" : "gap-3 px-3"
+                } ${isActive
+                  ? "bg-green-50 text-green-700"
+                  : "text-gray-700 hover:bg-gray-100"
                 }`
               }
             >
@@ -115,7 +53,10 @@ export function Sidebar() {
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           className={collapsed ? "justify-center px-2" : "gap-2 px-3"}
         >
-          <CollapseIcon collapsed={collapsed} />
+          <ChevronLeft
+            size={18}
+            className={`transition-transform duration-200 ${collapsed ? "rotate-180" : ""}`}
+          />
           {!collapsed && <span>Collapse</span>}
         </Button>
       </div>
