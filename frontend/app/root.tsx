@@ -60,6 +60,7 @@ type AuthContext = {
 export default function App() {
   const [username, setUsername] = useState("");
   const [activeModal, setActiveModal] = useState<"login" | "signup" | null>(null);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
   const isLoggedIn = username.length > 0;
 
@@ -78,6 +79,7 @@ export default function App() {
         localStorage.removeItem(AUTH_USERNAME_KEY);
         localStorage.removeItem(AUTH_TOKEN_KEY);
         localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
+        setIsCheckingAuth(false);
         return;
       }
     }
@@ -85,6 +87,7 @@ export default function App() {
     if (storedUser) {
       setUsername(storedUser);
     }
+    setIsCheckingAuth(false);
   }, []);
 
   useEffect(() => {
@@ -135,6 +138,14 @@ export default function App() {
     onOpenLogin: () => setActiveModal("login"),
     onOpenSignup: () => setActiveModal("signup"),
   } satisfies AuthContext;
+
+  if (isCheckingAuth) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center bg-gray-50">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-green-600"></div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
