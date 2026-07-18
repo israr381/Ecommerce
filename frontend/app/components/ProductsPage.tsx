@@ -4,14 +4,14 @@ import { useState } from "react";
 const categories = ["All", "Electronics", "Fashion", "Home", "Sports"];
 
 const products = [
-  { name: "Wireless Headphones", price: 79.99, category: "Electronics", color: "from-violet-500 to-purple-600", stock: "In stock" },
-  { name: "Minimalist Watch", price: 129.0, category: "Fashion", color: "from-slate-600 to-slate-800", stock: "In stock" },
-  { name: "Running Sneakers", price: 94.5, category: "Sports", color: "from-orange-400 to-red-500", stock: "Low stock" },
-  { name: "Smart Home Hub", price: 149.99, category: "Electronics", color: "from-blue-500 to-cyan-500", stock: "In stock" },
-  { name: "Linen Throw Pillow", price: 34.99, category: "Home", color: "from-amber-300 to-orange-400", stock: "In stock" },
-  { name: "Canvas Tote Bag", price: 28.0, category: "Fashion", color: "from-rose-400 to-pink-500", stock: "In stock" },
-  { name: "Yoga Mat Pro", price: 45.99, category: "Sports", color: "from-teal-400 to-emerald-600", stock: "In stock" },
-  { name: "Desk Lamp LED", price: 59.99, category: "Home", color: "from-indigo-400 to-blue-600", stock: "Out of stock" },
+  { name: "Wireless Headphones", price: 79.99, category: "Electronics", color: "from-violet-500 to-purple-600", stock: "In stock", imageEmoji: "🎧" },
+  { name: "Minimalist Watch", price: 129.0, category: "Fashion", color: "from-slate-700 to-slate-900", stock: "In stock", imageEmoji: "⌚" },
+  { name: "Running Sneakers", price: 94.5, category: "Sports", color: "from-rose-500 to-orange-600", stock: "Low stock", imageEmoji: "👟" },
+  { name: "Smart Home Hub", price: 149.99, category: "Electronics", color: "from-blue-600 to-cyan-500", stock: "In stock", imageEmoji: "🎛️" },
+  { name: "Linen Throw Pillow", price: 34.99, category: "Home", color: "from-amber-300 to-orange-400", stock: "In stock", imageEmoji: "🛋️" },
+  { name: "Canvas Tote Bag", price: 28.0, category: "Fashion", color: "from-rose-400 to-pink-500", stock: "In stock", imageEmoji: "👜" },
+  { name: "Yoga Mat Pro", price: 45.99, category: "Sports", color: "from-teal-400 to-emerald-600", stock: "In stock", imageEmoji: "🧘" },
+  { name: "Desk Lamp LED", price: 59.99, category: "Home", color: "from-indigo-400 to-blue-600", stock: "Out of stock", imageEmoji: "💡" },
 ];
 
 export function ProductsPage() {
@@ -68,14 +68,17 @@ export function ProductsPage() {
           {filtered.map((product) => (
             <article
               key={product.name}
-              className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-gray-150 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
-              <div className={`flex h-36 items-end justify-between bg-gradient-to-br p-3 ${product.color}`}>
-                <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+              <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br p-6 overflow-hidden ${product.color}`}>
+                <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                <span className="absolute top-4 left-4 z-10 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-md">
                   {product.category}
                 </span>
+                
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium backdrop-blur-sm ${
+                  className={`absolute top-4 right-4 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md ${
                     product.stock === "Out of stock"
                       ? "bg-red-500/80 text-white"
                       : product.stock === "Low stock"
@@ -85,11 +88,16 @@ export function ProductsPage() {
                 >
                   {product.stock}
                 </span>
+
+                {/* Product 3D emoji illustration */}
+                <span className="text-6xl transform transition-transform duration-500 group-hover:scale-125 group-hover:rotate-6 select-none drop-shadow-lg">
+                  {product.imageEmoji}
+                </span>
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-gray-900">{product.name}</h3>
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="text-lg font-bold text-green-700">
+              <div className="p-5 space-y-3">
+                <h3 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">{product.name}</h3>
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-lg font-extrabold text-emerald-600">
                     ${product.price.toFixed(2)}
                   </span>
                   <Button
@@ -107,3 +115,4 @@ export function ProductsPage() {
     </div>
   );
 }
+
