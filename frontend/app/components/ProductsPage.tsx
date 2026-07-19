@@ -14,6 +14,18 @@ const products = [
   { name: "Desk Lamp LED", price: 59.99, category: "Home", color: "from-indigo-400 to-blue-600", stock: "Out of stock", imageEmoji: "💡" },
 ];
 
+
+
+
+
+
+
+
+
+
+
+
+
 export function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -72,19 +84,18 @@ export function ProductsPage() {
             >
               <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br p-6 overflow-hidden ${product.color}`}>
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
+
                 <span className="absolute top-4 left-4 z-10 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-md">
                   {product.category}
                 </span>
-                
+
                 <span
-                  className={`absolute top-4 right-4 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md ${
-                    product.stock === "Out of stock"
+                  className={`absolute top-4 right-4 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md ${product.stock === "Out of stock"
                       ? "bg-red-500/80 text-white"
                       : product.stock === "Low stock"
                         ? "bg-amber-500/80 text-white"
                         : "bg-white/20 text-white"
-                  }`}
+                    }`}
                 >
                   {product.stock}
                 </span>
