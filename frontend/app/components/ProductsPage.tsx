@@ -7,7 +7,11 @@ const products = [
   { name: "Wireless Headphones", price: 79.99, category: "Electronics", color: "from-violet-500 to-purple-600", stock: "In stock", imageEmoji: "🎧" },
   { name: "Minimalist Watch", price: 129.0, category: "Fashion", color: "from-slate-700 to-slate-900", stock: "In stock", imageEmoji: "⌚" },
   { name: "Running Sneakers", price: 94.5, category: "Sports", color: "from-rose-500 to-orange-600", stock: "Low stock", imageEmoji: "👟" },
-
+  { name: "Smart Home Hub", price: 149.99, category: "Electronics", color: "from-blue-600 to-cyan-500", stock: "In stock", imageEmoji: "🎛️" },
+  { name: "Linen Throw Pillow", price: 34.99, category: "Home", color: "from-amber-300 to-orange-400", stock: "In stock", imageEmoji: "🛋️" },
+  { name: "Canvas Tote Bag", price: 28.0, category: "Fashion", color: "from-rose-400 to-pink-500", stock: "In stock", imageEmoji: "👜" },
+  { name: "Yoga Mat Pro", price: 45.99, category: "Sports", color: "from-teal-400 to-emerald-600", stock: "In stock", imageEmoji: "🧘" },
+  { name: "Desk Lamp LED", price: 59.99, category: "Home", color: "from-indigo-400 to-blue-600", stock: "Out of stock", imageEmoji: "💡" },
 ];
 
 
