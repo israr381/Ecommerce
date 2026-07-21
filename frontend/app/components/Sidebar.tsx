@@ -1,7 +1,7 @@
 import { Button } from "./Button";
 import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
-import { LayoutDashboard, ShoppingBag, ChevronLeft } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, Settings, ChevronLeft } from "lucide-react";
 
 type NavItem = {
   to: string;
@@ -15,6 +15,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { to: "/", label: "Dashboard", end: true, icon: <LayoutDashboard size={20} className="shrink-0" /> },
   { to: "/products", label: "Products", icon: <ShoppingBag size={20} className="shrink-0" /> },
+  { to: "/settings", label: "Settings", icon: <Settings size={20} className="shrink-0" /> },
 ];
 
 export function Sidebar() {
