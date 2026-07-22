@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { User, Store, Bell, Shield, CheckCircle2, Save } from "lucide-react";
 import { Button } from "./Button";
 import { ProfileSection, type ProfileData } from "./settings/profile/ProfileSection";
 import { PreferencesSection, type PreferencesData } from "./settings/preferences/PreferencesSection";
 import { NotificationsSection, type NotificationData } from "./settings/notifications/NotificationsSection";
 import { SecuritySection, type PasswordsData } from "./settings/security/SecuritySection";
+import { useTheme, type Theme } from "../context/ThemeContext";
 
 type SettingsPageProps = {
   username?: string;
@@ -26,6 +27,7 @@ const tabs: TabItem[] = [
 ];
 
 export function SettingsPage({ username = "User" }: SettingsPageProps) {
+  const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<TabType>("profile");
   const [savedSuccess, setSavedSuccess] = useState(false);
 
@@ -42,9 +44,14 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
   const [preferences, setPreferences] = useState<PreferencesData>({
     currency: "USD ($)",
     language: "English (US)",
-    theme: "light",
+    theme: theme || "light",
     defaultView: "grid",
   });
+
+  // Synchronize internal preferences state if theme changes externally
+  useEffect(() => {
+    setPreferences((prev) => ({ ...prev, theme }));
+  }, [theme]);
 
   // Notifications state
   const [notifications, setNotifications] = useState<NotificationData>({
@@ -64,8 +71,16 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
   });
   const [twoFactor, setTwoFactor] = useState(false);
 
+  const handlePreferencesChange = (updated: PreferencesData) => {
+    setPreferences(updated);
+    if (updated.theme !== theme) {
+      setTheme(updated.theme as Theme);
+    }
+  };
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    setTheme(preferences.theme as Theme);
     setSavedSuccess(true);
     setTimeout(() => {
       setSavedSuccess(false);
@@ -75,19 +90,19 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
   return (
     <div className="space-y-8 pb-16">
       {/* Top Banner */}
-      <div className="flex flex-col gap-2 border-b border-gray-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-b border-gray-200 dark:border-slate-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
+          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100">
             Account Settings
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
             Manage your store preferences, personal details, notifications, and security settings.
           </p>
         </div>
 
         {savedSuccess && (
-          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800 border border-emerald-200 shadow-sm animate-fade-in">
-            <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 px-4 py-2.5 text-sm font-medium text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shadow-sm animate-fade-in">
+            <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>Settings saved successfully!</span>
           </div>
         )}
@@ -96,7 +111,7 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Navigation Sidebar / Tabs */}
         <aside className="lg:col-span-3">
-          <nav className="space-y-1.5 rounded-2xl border border-gray-100 bg-white p-2 shadow-sm">
+          <nav className="space-y-1.5 rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 p-2 shadow-sm">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -104,8 +119,8 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition cursor-pointer whitespace-nowrap ${
                   activeTab === tab.id
-                    ? "bg-green-50 text-green-700 shadow-xs"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                    ? "bg-green-50 dark:bg-emerald-950/60 text-green-700 dark:text-emerald-400 shadow-xs"
+                    : "text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-700/50 hover:text-gray-900 dark:hover:text-slate-200"
                 }`}
               >
                 {tab.icon}
@@ -123,7 +138,7 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
             )}
 
             {activeTab === "preferences" && (
-              <PreferencesSection preferences={preferences} onChange={setPreferences} />
+              <PreferencesSection preferences={preferences} onChange={handlePreferencesChange} />
             )}
 
             {activeTab === "notifications" && (

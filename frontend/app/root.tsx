@@ -32,6 +32,8 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+import { ThemeProvider } from "./context/ThemeContext";
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -42,7 +44,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -141,8 +145,8 @@ export default function App() {
 
   if (isCheckingAuth) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-gray-50">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-green-600"></div>
+      <div className="flex h-screen w-screen items-center justify-center bg-gray-50 dark:bg-slate-900">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 dark:border-slate-700 border-t-green-600"></div>
       </div>
     );
   }
