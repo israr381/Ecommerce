@@ -6,6 +6,39 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Theme variables mapped to Tailwind colors */
+  --color-theme-app: var(--bg-app);
+  --color-theme-surface: var(--bg-surface);
+  --color-theme-surface-hover: var(--bg-surface-hover);
+  --color-theme-subtle: var(--bg-subtle);
+  --color-theme-text-primary: var(--text-primary);
+  --color-theme-text-secondary: var(--text-secondary);
+  --color-theme-text-muted: var(--text-muted);
+  --color-theme-border: var(--border-color);
+  --color-theme-border-subtle: var(--border-subtle);
+  --color-theme-input: var(--input-bg);
+  --color-theme-input-border: var(--input-border);
+  --color-theme-header: var(--header-bg);
+  --color-theme-sidebar: var(--sidebar-bg);
+  --color-theme-modal: var(--modal-bg);
+  --color-theme-card: var(--card-bg);
+  --color-theme-card-border: var(--card-border);
+  --color-theme-accent: var(--accent-bg);
+  --color-theme-accent-text: var(--accent-text);
+  --color-theme-accent-border: var(--accent-border-active);
+  --color-theme-badge: var(--badge-bg);
+  --color-theme-indigo-text: var(--indigo-text);
+  --color-theme-indigo-border: var(--indigo-border-hover);
+  --color-theme-error: var(--error-text);
+  --color-theme-toggle: var(--toggle-bg);
+  --color-theme-toggle-active: var(--toggle-active-bg);
+  --color-theme-primary-hover: var(--btn-primary-hover);
+  --color-theme-green-btn: var(--btn-green-bg);
+  --color-theme-green-btn-hover: var(--btn-green-hover);
+  --color-theme-green-btn-disabled: var(--btn-green-disabled);
+  --color-theme-blue-btn-text: var(--text-blue-btn);
+  --color-theme-white-btn-hover: var(--btn-white-hover-bg);
 }
 
 /* Light Theme Variables */
@@ -29,6 +62,18 @@
   --card-border: #f3f4f6;
   --accent-bg: #f0fdf4;
   --accent-text: #15803d;
+  --accent-border-active: #16a34a;
+  --indigo-text: #4f46e5;
+  --indigo-border-hover: #e0e7ff;
+  --error-text: #dc2626;
+  --toggle-bg: #e5e7eb;
+  --toggle-active-bg: #16a34a;
+  --btn-primary-hover: #1d4ed8;
+  --btn-green-bg: #16a34a;
+  --btn-green-hover: #15803d;
+  --btn-green-disabled: #d1d5db;
+  --text-blue-btn: #1d4ed8;
+  --btn-white-hover-bg: #eff6ff;
   --badge-bg: #f3f4f6;
   --shadow-color: rgba(0, 0, 0, 0.05);
 }
@@ -54,6 +99,18 @@
   --card-border: #334155;
   --accent-bg: #064e3b;
   --accent-text: #4ade80;
+  --accent-border-active: #10b981;
+  --indigo-text: #818cf8;
+  --indigo-border-hover: #312e81;
+  --error-text: #f87171;
+  --toggle-bg: #334155;
+  --toggle-active-bg: #10b981;
+  --btn-primary-hover: #3b82f6;
+  --btn-green-bg: #059669;
+  --btn-green-hover: #10b981;
+  --btn-green-disabled: #334155;
+  --text-blue-btn: #60a5fa;
+  --btn-white-hover-bg: #334155;
   --badge-bg: #334155;
   --shadow-color: rgba(0, 0, 0, 0.4);
 }
@@ -103,5 +160,6 @@ body {
 }
 
 .border-theme-subtle {
-  border-color: var(--border-color);
+  border-color: var(--border-subtle);
 }
+

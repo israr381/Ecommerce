@@ -42,10 +42,10 @@ export function NotificationsSection({ notifications, onChange }: NotificationsS
   ] as const;
 
   return (
-    <div className="space-y-6 rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm sm:p-8">
-      <div className="border-b border-gray-100 dark:border-slate-700/60 pb-5">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-slate-100">Notification Preferences</h2>
-        <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
+    <div className="space-y-6 rounded-2xl border border-theme-border-subtle bg-theme-surface p-6 shadow-sm sm:p-8">
+      <div className="border-b border-theme-border-subtle pb-5">
+        <h2 className="text-xl font-bold text-theme-text-primary">Notification Preferences</h2>
+        <p className="mt-1 text-sm text-theme-text-muted">
           Choose when and how you want to be notified about store updates and orders.
         </p>
       </div>
@@ -56,11 +56,11 @@ export function NotificationsSection({ notifications, onChange }: NotificationsS
           return (
             <div
               key={item.key}
-              className="flex items-center justify-between rounded-xl border border-gray-100 dark:border-slate-700/60 p-4 transition hover:bg-gray-50/50 dark:hover:bg-slate-700/40"
+              className="flex items-center justify-between rounded-xl border border-theme-border-subtle p-4 transition hover:bg-theme-surface-hover"
             >
               <div className="pr-4">
-                <h4 className="font-semibold text-gray-900 dark:text-slate-100">{item.title}</h4>
-                <p className="text-xs text-gray-500 dark:text-slate-400">{item.desc}</p>
+                <h4 className="font-semibold text-theme-text-primary">{item.title}</h4>
+                <p className="text-xs text-theme-text-muted">{item.desc}</p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer shrink-0">
                 <input
@@ -74,7 +74,7 @@ export function NotificationsSection({ notifications, onChange }: NotificationsS
                   }
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-gray-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 dark:after:border-slate-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-emerald-500"></div>
+                <div className="w-11 h-6 bg-theme-toggle peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-theme-input-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-theme-toggle-active"></div>
               </label>
             </div>
           );

@@ -21,7 +21,7 @@ export function Sidebar() {
 
   return (
     <aside
-      className={`h-full shrink-0 border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-[width] duration-200 ${
+      className={`h-full shrink-0 border-r border-theme-border bg-theme-sidebar transition-[width] duration-200 ${
         collapsed ? "w-16" : "w-56"
       }`}
     >
@@ -38,8 +38,8 @@ export function Sidebar() {
                   collapsed ? "justify-center px-2" : "gap-3 px-3"
                 } ${
                   isActive
-                    ? "bg-green-50 dark:bg-emerald-950/60 text-green-700 dark:text-emerald-400 font-semibold"
-                    : "text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100"
+                    ? "bg-theme-accent text-theme-accent-text font-semibold"
+                    : "text-theme-text-secondary hover:bg-theme-surface-hover hover:text-theme-text-primary"
                 }`
               }
             >

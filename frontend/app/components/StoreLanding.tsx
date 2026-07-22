@@ -105,10 +105,10 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
       {/* Categories */}
       <section className="space-y-10">
         <div className="text-center max-w-xl mx-auto space-y-3">
-          <h3 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-slate-100 sm:text-4xl">
+          <h3 className="text-3xl font-bold tracking-tight text-theme-text-primary sm:text-4xl">
             Shop by Category
           </h3>
-          <p className="text-gray-500 dark:text-slate-400">
+          <p className="text-theme-text-muted">
             Explore our diverse ranges, selected for absolute quality and style
           </p>
         </div>
@@ -117,15 +117,15 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
           {categories.map((cat) => (
             <div
               key={cat.name}
-              className="group cursor-pointer relative overflow-hidden rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-100 dark:hover:border-indigo-900/50 hover:shadow-xl hover:shadow-indigo-500/5"
+              className="group cursor-pointer relative overflow-hidden rounded-2xl border border-theme-border-subtle bg-theme-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-theme-indigo-border hover:shadow-xl hover:shadow-indigo-500/5"
             >
               <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br ${cat.color} mb-4 transform transition-transform duration-300 group-hover:scale-110`}>
                 <span className="text-3xl">{cat.emoji}</span>
               </div>
-              <h4 className="font-bold text-lg text-gray-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h4 className="font-bold text-lg text-theme-text-primary group-hover:text-theme-indigo-text transition-colors">
                 {cat.name}
               </h4>
-              <p className="mt-1.5 text-sm text-gray-500 dark:text-slate-400 leading-relaxed">{cat.description}</p>
+              <p className="mt-1.5 text-sm text-theme-text-muted leading-relaxed">{cat.description}</p>
 
               {/* Subtle bottom accent line */}
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
@@ -138,16 +138,16 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
       <section className="space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-2">
-            <h3 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-slate-100">
+            <h3 className="text-3xl font-bold tracking-tight text-theme-text-primary">
               Featured Products
             </h3>
-            <p className="text-gray-500 dark:text-slate-400">
+            <p className="text-theme-text-muted">
               Hand-picked catalog items crafted for excellence
             </p>
           </div>
           <button
             onClick={onLogin}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 group border-0 bg-transparent cursor-pointer"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-theme-indigo-text hover:text-theme-indigo-text/80 group border-0 bg-transparent cursor-pointer"
           >
             Sign in to start shopping
             <span className="transform transition-transform group-hover:translate-x-1">→</span>
@@ -158,7 +158,7 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
           {featuredProducts.map((product) => (
             <article
               key={product.name}
-              className="group overflow-hidden rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-theme-border-subtle bg-theme-surface shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
               <div className={`relative flex h-52 items-center justify-center bg-gradient-to-br ${product.color} p-6 overflow-hidden`}>
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -172,12 +172,12 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
                 </span>
               </div>
               <div className="p-5 space-y-2">
-                <h4 className="font-bold text-gray-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <h4 className="font-bold text-theme-text-primary group-hover:text-theme-indigo-text transition-colors">
                   {product.name}
                 </h4>
                 <div className="flex items-center justify-between pt-1">
-                  <p className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">{product.price}</p>
-                  <span className="text-xs font-medium text-gray-400 dark:text-slate-400 bg-gray-50 dark:bg-slate-700/60 px-2.5 py-1 rounded-md">
+                  <p className="text-xl font-extrabold text-theme-indigo-text">{product.price}</p>
+                  <span className="text-xs font-medium text-theme-text-muted bg-theme-badge px-2.5 py-1 rounded-md">
                     In Stock
                   </span>
                 </div>
@@ -188,16 +188,16 @@ export function StoreLanding({ onLogin, onSignUp }: StoreLandingProps) {
       </section>
 
       {/* Highlights */}
-      <section className="rounded-3xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 p-8 lg:p-10 shadow-sm">
+      <section className="rounded-3xl border border-theme-border-subtle bg-theme-surface p-8 lg:p-10 shadow-sm">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((item) => (
             <div key={item.title} className="flex gap-4 items-start">
-              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-gray-50 dark:bg-slate-700/60 text-2xl shadow-inner shrink-0">
+              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-theme-badge text-2xl shadow-inner shrink-0">
                 {item.icon}
               </span>
               <div className="space-y-1">
-                <h4 className="font-bold text-gray-900 dark:text-slate-100">{item.title}</h4>
-                <p className="text-sm text-gray-500 dark:text-slate-400 leading-relaxed">{item.description}</p>
+                <h4 className="font-bold text-theme-text-primary">{item.title}</h4>
+                <p className="text-sm text-theme-text-muted leading-relaxed">{item.description}</p>
               </div>
             </div>
           ))}
