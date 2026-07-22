@@ -29,8 +29,8 @@ export function ProductsPage() {
   return (
     <div className="space-y-8 pb-16">
       <section>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100">Products</h2>
-        <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">Browse our full catalog and add items to your cart</p>
+        <h2 className="text-2xl font-bold text-theme-text-primary">Products</h2>
+        <p className="mt-1 text-sm text-theme-text-muted">Browse our full catalog and add items to your cart</p>
       </section>
 
       <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -39,9 +39,9 @@ export function ProductsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search products..."
-          className="w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-gray-900 dark:text-slate-100 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100 dark:focus:ring-emerald-900/40 sm:max-w-xs"
+          className="w-full rounded-lg border border-theme-input-border bg-theme-input px-4 py-2.5 text-sm text-theme-text-primary outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-600/20 sm:max-w-xs"
         />
-        <p className="text-sm text-gray-500 dark:text-slate-400">
+        <p className="text-sm text-theme-text-muted">
           {filtered.length} {filtered.length === 1 ? "product" : "products"}
         </p>
       </section>
@@ -60,15 +60,15 @@ export function ProductsPage() {
       </section>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-800 py-16 text-center shadow-sm">
-          <p className="text-gray-500 dark:text-slate-400">No products match your search.</p>
+        <div className="rounded-xl border border-theme-border bg-theme-surface py-16 text-center shadow-sm">
+          <p className="text-theme-text-muted">No products match your search.</p>
         </div>
       ) : (
         <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => (
             <article
               key={product.name}
-              className="group overflow-hidden rounded-2xl border border-gray-150 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-theme-border-subtle bg-theme-surface shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
               <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br p-6 overflow-hidden ${product.color}`}>
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -95,11 +95,11 @@ export function ProductsPage() {
                 </span>
               </div>
               <div className="p-5 space-y-3">
-                <h3 className="font-bold text-gray-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                <h3 className="font-bold text-theme-text-primary group-hover:text-theme-accent-text transition-colors">
                   {product.name}
                 </h3>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-lg font-extrabold text-theme-accent-text">
                     ${product.price.toFixed(2)}
                   </span>
                   <Button

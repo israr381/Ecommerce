@@ -145,8 +145,8 @@ export default function App() {
 
   if (isCheckingAuth) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-gray-50 dark:bg-slate-900">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 dark:border-slate-700 border-t-green-600"></div>
+      <div className="flex h-screen w-screen items-center justify-center bg-theme-app">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-theme-border-subtle border-t-green-600"></div>
       </div>
     );
   }
@@ -164,7 +164,7 @@ export default function App() {
       {isLoggedIn ? (
         <div className="flex flex-1 min-h-0 overflow-hidden">
           <Sidebar />
-          <main className="flex-1 min-w-0 overflow-y-auto">
+          <main className="flex-1 min-w-0 overflow-y-auto ">
             <Outlet context={outletContext} />
           </main>
         </div>

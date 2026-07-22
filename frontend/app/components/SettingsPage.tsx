@@ -90,19 +90,19 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
   return (
     <div className="space-y-8 pb-16">
       {/* Top Banner */}
-      <div className="flex flex-col gap-2 border-b border-gray-200 dark:border-slate-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-b border-theme-border pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100">
+          <h1 className="text-3xl font-extrabold tracking-tight text-theme-text-primary">
             Account Settings
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-theme-text-muted">
             Manage your store preferences, personal details, notifications, and security settings.
           </p>
         </div>
 
         {savedSuccess && (
-          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 px-4 py-2.5 text-sm font-medium text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 shadow-sm animate-fade-in">
-            <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-2 rounded-xl bg-theme-accent px-4 py-2.5 text-sm font-medium text-theme-accent-text border border-theme-accent-border shadow-sm animate-fade-in">
+            <CheckCircle2 size={18} className="text-theme-accent-text shrink-0" />
             <span>Settings saved successfully!</span>
           </div>
         )}
@@ -111,7 +111,7 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Navigation Sidebar / Tabs */}
         <aside className="lg:col-span-3">
-          <nav className="space-y-1.5 rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 p-2 shadow-sm">
+          <nav className="space-y-1.5 rounded-2xl border border-theme-border-subtle bg-theme-surface p-2 shadow-sm">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -119,8 +119,8 @@ export function SettingsPage({ username = "User" }: SettingsPageProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition cursor-pointer whitespace-nowrap ${
                   activeTab === tab.id
-                    ? "bg-green-50 dark:bg-emerald-950/60 text-green-700 dark:text-emerald-400 shadow-xs"
-                    : "text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-700/50 hover:text-gray-900 dark:hover:text-slate-200"
+                    ? "bg-theme-accent text-theme-accent-text shadow-xs font-semibold"
+                    : "text-theme-text-secondary hover:bg-theme-surface-hover hover:text-theme-text-primary"
                 }`}
               >
                 {tab.icon}
