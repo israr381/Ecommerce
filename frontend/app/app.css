@@ -1,10 +1,107 @@
 @import "tailwindcss";
 
+/* Force Tailwind dark: variant to rely on .dark class instead of system OS media query */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
+
+/* Light Theme Variables */
+:root,
+[data-theme="light"] {
+  --bg-app: #f9fafb;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f3f4f6;
+  --bg-subtle: #f8fafc;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --border-subtle: #f3f4f6;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --header-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --modal-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #f3f4f6;
+  --accent-bg: #f0fdf4;
+  --accent-text: #15803d;
+  --badge-bg: #f3f4f6;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"],
+.dark {
+  --bg-app: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-surface-hover: #334155;
+  --bg-subtle: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --border-subtle: #1e293b;
+  --input-bg: #0f172a;
+  --input-border: #475569;
+  --header-bg: #1e293b;
+  --sidebar-bg: #1e293b;
+  --modal-bg: #1e293b;
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --accent-bg: #064e3b;
+  --accent-text: #4ade80;
+  --badge-bg: #334155;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
 html,
 body {
-  @apply bg-gray-50 text-gray-900;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+/* Utility classes mapping to theme variables */
+.bg-app-theme {
+  background-color: var(--bg-app);
+}
+
+.bg-surface-theme {
+  background-color: var(--bg-surface);
+}
+
+.bg-card-theme {
+  background-color: var(--card-bg);
+}
+
+.bg-header-theme {
+  background-color: var(--header-bg);
+}
+
+.bg-sidebar-theme {
+  background-color: var(--sidebar-bg);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.text-theme-muted {
+  color: var(--text-muted);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+.border-theme-subtle {
+  border-color: var(--border-color);
 }

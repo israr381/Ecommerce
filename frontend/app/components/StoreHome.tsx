@@ -74,14 +74,14 @@ export function StoreHome({ username }: StoreHomeProps) {
       {/* Recommended for you Section */}
       <section className="space-y-6">
         <div className="space-y-1">
-          <h3 className="text-2xl font-bold tracking-tight text-gray-900">Recommended for you</h3>
-          <p className="text-sm text-gray-500">Based on popular picks this week</p>
+          <h3 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-slate-100">Recommended for you</h3>
+          <p className="text-sm text-gray-500 dark:text-slate-400">Based on popular picks this week</p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {picks.map((product) => (
             <article
               key={product.name}
-              className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
               <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br ${product.color} p-6 overflow-hidden`}>
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -98,11 +98,11 @@ export function StoreHome({ username }: StoreHomeProps) {
                 </span>
               </div>
               <div className="p-5 space-y-3">
-                <h4 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">
+                <h4 className="font-bold text-gray-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                   {product.name}
                 </h4>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-lg font-extrabold text-emerald-600">{product.price}</span>
+                  <span className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">{product.price}</span>
                   <Button variant="green">
                     Add to cart
                   </Button>
@@ -120,13 +120,12 @@ export function StoreHome({ username }: StoreHomeProps) {
           { title: "Member perks", desc: "Early access to sales & new drops" },
           { title: "Track orders", desc: "Real-time updates on every purchase" },
         ].map((item) => (
-          <div key={item.title} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-            <h4 className="font-semibold text-gray-900">{item.title}</h4>
-            <p className="mt-1 text-sm text-gray-500">{item.desc}</p>
+          <div key={item.title} className="rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 dark:text-slate-100">{item.title}</h4>
+            <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">{item.desc}</p>
           </div>
         ))}
       </section>
     </div>
   );
 }
-

@@ -35,7 +35,6 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
         onAuthSuccess({ username: result.username });
       }
       onClose();
-      onClose();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
@@ -44,10 +43,10 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+      <div className="w-full max-w-md rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-slate-100">
             {isLogin ? "Login" : "Sign Up"}
           </h2>
           <Button variant="close" onClick={onClose}>
@@ -57,7 +56,7 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {!isLogin && (
-            <label className="block text-sm font-medium text-gray-800">
+            <label className="block text-sm font-medium text-gray-800 dark:text-slate-200">
               Username
               <input
                 type="text"
@@ -65,12 +64,12 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
                 required
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900"
+                className="mt-1 w-full rounded-md border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </label>
           )}
 
-          <label className="block text-sm font-medium text-gray-800">
+          <label className="block text-sm font-medium text-gray-800 dark:text-slate-200">
             Email
             <input
               type="email"
@@ -78,11 +77,11 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900"
+              className="mt-1 w-full rounded-md border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </label>
 
-          <label className="block text-sm font-medium text-gray-800">
+          <label className="block text-sm font-medium text-gray-800 dark:text-slate-200">
             Password
             <input
               type="password"
@@ -90,11 +89,11 @@ export function AuthModal({ mode, onClose, onAuthSuccess }: AuthModalProps) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900"
+              className="mt-1 w-full rounded-md border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </label>
 
-          {errorMessage && <p className="text-sm text-red-600">{errorMessage}</p>}
+          {errorMessage && <p className="text-sm text-red-600 dark:text-red-400">{errorMessage}</p>}
 
           <Button
             type="submit"

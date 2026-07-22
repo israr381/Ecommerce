@@ -14,7 +14,6 @@ const products = [
   { name: "Desk Lamp LED", price: 59.99, category: "Home", color: "from-indigo-400 to-blue-600", stock: "Out of stock", imageEmoji: "💡" },
 ];
 
-
 export function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -30,8 +29,8 @@ export function ProductsPage() {
   return (
     <div className="space-y-8 pb-16">
       <section>
-        <h2 className="text-2xl font-bold text-gray-900">Products</h2>
-        <p className="mt-1 text-sm text-gray-500">Browse our full catalog and add items to your cart</p>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100">Products</h2>
+        <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">Browse our full catalog and add items to your cart</p>
       </section>
 
       <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -40,9 +39,9 @@ export function ProductsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search products..."
-          className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100 sm:max-w-xs"
+          className="w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-gray-900 dark:text-slate-100 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100 dark:focus:ring-emerald-900/40 sm:max-w-xs"
         />
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-500 dark:text-slate-400">
           {filtered.length} {filtered.length === 1 ? "product" : "products"}
         </p>
       </section>
@@ -61,15 +60,15 @@ export function ProductsPage() {
       </section>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-gray-200 bg-white py-16 text-center shadow-sm">
-          <p className="text-gray-500">No products match your search.</p>
+        <div className="rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-800 py-16 text-center shadow-sm">
+          <p className="text-gray-500 dark:text-slate-400">No products match your search.</p>
         </div>
       ) : (
         <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => (
             <article
               key={product.name}
-              className="group overflow-hidden rounded-2xl border border-gray-150 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-gray-150 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
               <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br p-6 overflow-hidden ${product.color}`}>
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -79,12 +78,13 @@ export function ProductsPage() {
                 </span>
 
                 <span
-                  className={`absolute top-4 right-4 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md ${product.stock === "Out of stock"
-                    ? "bg-red-500/80 text-white"
-                    : product.stock === "Low stock"
+                  className={`absolute top-4 right-4 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md ${
+                    product.stock === "Out of stock"
+                      ? "bg-red-500/80 text-white"
+                      : product.stock === "Low stock"
                       ? "bg-amber-500/80 text-white"
                       : "bg-white/20 text-white"
-                    }`}
+                  }`}
                 >
                   {product.stock}
                 </span>
@@ -95,9 +95,11 @@ export function ProductsPage() {
                 </span>
               </div>
               <div className="p-5 space-y-3">
-                <h3 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">{product.name}</h3>
+                <h3 className="font-bold text-gray-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  {product.name}
+                </h3>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-lg font-extrabold text-emerald-600">
+                  <span className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">
                     ${product.price.toFixed(2)}
                   </span>
                   <Button
@@ -115,4 +117,3 @@ export function ProductsPage() {
     </div>
   );
 }
-
